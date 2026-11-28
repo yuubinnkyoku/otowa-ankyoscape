@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# retrigger: 396 (paths filter firing)
+# retrigger: 396 (paths filter firing, retry 2)
 # -*- coding: utf-8 -*-
 """第396回: READMEに実行記録bulletを挿入するヘルパー（新規sourceなしのためINDEX変更なし）。
 使い方: python3 .396-insert.py [base_dir]  （既定 base_dir='.'）
