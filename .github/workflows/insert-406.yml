@@ -1,0 +1,32 @@
+name: insert-406
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.406-bullet.txt'
+      - '.406-insert.py'
+
+permissions:
+  contents: write
+
+jobs:
+  insert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Run insert script
+        run: python3 .406-insert.py
+      - name: Commit README and remove helpers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "第406回: READMEに実行記録bulletを挿入（定期実行bot・ヘルパー自己削除）"
+          git rm .406-bullet.txt .406-insert.py .github/workflows/insert-406.yml
+          git commit -m "第406回: ヘルパー自己削除"
+          git push
