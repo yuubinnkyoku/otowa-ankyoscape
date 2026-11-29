@@ -1,0 +1,45 @@
+name: repair-401
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.401-bullet.txt'
+      - '.401-insert.py'
+
+permissions:
+  contents: write
+
+jobs:
+  insert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Restore truncated README/INDEX then apply insert
+        run: |
+          set -e
+          echo "--- before restore ---"
+          wc -c README.md docs/sources/INDEX.md
+          git restore --source=fa05f76780 -- README.md docs/sources/INDEX.md
+          echo "--- after restore ---"
+          wc -c README.md docs/sources/INDEX.md
+          python3 .401-insert.py
+          echo "--- after insert ---"
+          wc -c README.md docs/sources/INDEX.md
+          grep -c '第401回' README.md
+          grep -c 'GOV-647' docs/sources/INDEX.md
+      - name: Commit README and remove helpers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/sources/INDEX.md
+          git commit -m "第401回: README・INDEX切断の修復（手動pushで約63KBに切断された両ファイルをfa05f76780版に復元し第401回bullet・INDEX 7行・計数更新を再適用・ノートは短縮名版へリンク更新）"
+          git rm .401-bullet.txt .401-insert.py .github/workflows/repair-401.yml
+          git commit -m "第401回: ヘルパー自己削除（修復版）"
+          git push
