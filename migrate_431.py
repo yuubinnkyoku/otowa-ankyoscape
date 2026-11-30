@@ -20,18 +20,17 @@ INDEX_MD5_BEFORE = md5('docs/sources/INDEX.md')
 
 # ---------------- Step 2: README移行 ----------------
 readme = rd('README.md')
-lines = readme.split('
-')
+lines = readme.split('\n')
 h_i = lines.index('## 現時点で重要なこと')
 end_i = next(i for i in range(h_i + 1, len(lines)) if lines[i].startswith('## '))
 before_lines = lines[h_i + 1:end_i]
-runpat = re.compile(r'^- **第(d+)回')
-linkdate = re.compile(r'docs/(20dd-dd-dd)（第')
+runpat = re.compile(r'^- \*\*第(\d+)回')
+linkdate = re.compile(r'docs/(20\d\d-\d\d-\d\d)（第')
 
 # run -> date fallback from note filenames
 filemap = {}
 for f in glob.glob('docs/*.md'):
-    m = re.search(r'(20dd-dd-dd)（第(d+)回）', f)
+    m = re.search(r'(20\d\d-\d\d-\d\d)（第(\d+)回）', f)
     if m:
         filemap.setdefault(int(m.group(2)), m.group(1))
 
@@ -66,29 +65,15 @@ for n, date, line in run_bullets:
 
 for date, bl in by_date.items():
     p = f'docs/更新履歴/{date[:7]}/{date}.md'
-    body = f'# 更新履歴 {date}
-
-'
-    body += '（README「現時点で重要なこと」から移行した回別実行記録。bulletは移行時点のREADME掲載順どおり。）
-
-'
-    body += '
-
-'.join(bl) + '
-'
+    body = f'# 更新履歴 {date}\n\n'
+    body += '（README「現時点で重要なこと」から移行した回別実行記録。bulletは移行時点のREADME掲載順どおり。）\n\n'
+    body += '\n\n'.join(bl) + '\n'
     wr(p, body)
 
 if unknown:
-    body = '# 更新履歴 移行分（日付不明）
-
-'
-    body += '（README移行時に実行日付が特定できなかった回別bullet。）
-
-'
-    body += '
-
-'.join(unknown) + '
-'
+    body = '# 更新履歴 移行分（日付不明）\n\n'
+    body += '（README移行時に実行日付が特定できなかった回別bullet。）\n\n'
+    body += '\n\n'.join(unknown) + '\n'
     wr('docs/更新履歴/移行分-日付不明.md', body)
 
 # --- 第431回bullet（本移行実行の記録）を当日ファイルへ追記 ---
@@ -102,16 +87,9 @@ run431 = ('- **第431回:** 利用者が対話セッションで確定した仕�
 p431 = 'docs/更新履歴/2026-11/2026-11-30.md'
 if os.path.exists(p431):
     cur = rd(p431)
-    wr(p431, cur.rstrip('
-') + '
-
-' + run431 + '
-')
+    wr(p431, cur.rstrip('\n') + '\n\n' + run431 + '\n')
 else:
-    wr(p431, '# 更新履歴 2026-11-30
-
-' + run431 + '
-')
+    wr(p431, '# 更新履歴 2026-11-30\n\n' + run431 + '\n')
 
 # --- 更新履歴索引 ---
 idx = ['# 更新履歴（月別索引）', '',
@@ -124,8 +102,7 @@ for m in months:
         name = os.path.basename(f)
         idx.append(f'- [{name}]({m}/{name})')
     idx.append('')
-wr('docs/更新履歴/README.md', '
-'.join(idx))
+wr('docs/更新履歴/README.md', '\n'.join(idx))
 
 # --- README書き換え（ストック形式） ---
 new_sec = ['## 現時点で重要なこと', '',
@@ -133,14 +110,11 @@ new_sec = ['## 現時点で重要なこと', '',
            '[docs/更新履歴/](docs/更新履歴/README.md) へ移動した（2026-11-30・第431回移行）。'
            '更新条件は AGENTS.md「更新履歴・README・未解決課題の運用ルール」に定める。', '']
 new_sec += stock_lines
-new_readme = '
-'.join(lines[:h_i] + new_sec + lines[end_i:]) + '
-'
+new_readme = '\n'.join(lines[:h_i] + new_sec + lines[end_i:]) + '\n'
 wr('README.md', new_readme)
 
 # 検証: READMEに回別bulletが残っていない、ストック数一致
-rl = new_readme.split('
-')
+rl = new_readme.split('\n')
 assert not any(runpat.match(l) for l in rl), 'READMEに回別bulletが残っている'
 nsec_start = rl.index('## 現時点で重要なこと')
 nsec_end = next(i for i in range(nsec_start + 1, len(rl)) if rl[i].startswith('## '))
@@ -163,31 +137,18 @@ oqreadme_old = rd('docs/open-questions/README.md')
 
 # OQ-007/008: README内の2問を独立ファイル化
 def extract_section(text, heading):
-    m = re.search(r'### ' + re.escape(heading) + r'
-(.*?)(?=
-### |
-## )', text, re.S)
+    m = re.search(r'### ' + re.escape(heading) + r'\n(.*?)(?=\n### |\n## )', text, re.S)
     assert m, f'見出しが見つからない: {heading}'
     return m.group(1).strip()
 
 q7 = extract_section(oqreadme_old, '千川上水から弦巻川・水窪川へ直接分水したのか')
 q8 = extract_section(oqreadme_old, '茗荷谷・清水谷と人参川の源頭・分水界はどうつながるか')
 wr('docs/open-questions/OQ-007-千川上水から弦巻川・水窪川への直接分水.md',
-   '# 未解決問題（OQ-007）：千川上水から弦巻川・水窪川へ直接分水したのか
-
-'
-   '（2026-11-30・第431回移行で open-questions/README.md から独立ファイル化。）
-
-' + q7 + '
-')
+   '# 未解決問題（OQ-007）：千川上水から弦巻川・水窪川へ直接分水したのか\n\n'
+   '（2026-11-30・第431回移行で open-questions/README.md から独立ファイル化。）\n\n' + q7 + '\n')
 wr('docs/open-questions/OQ-008-茗荷谷・清水谷と人参川の源頭と分水界.md',
-   '# 未解決問題（OQ-008）：茗荷谷・清水谷と人参川の源頭・分水界はどうつながるか
-
-'
-   '（2026-11-30・第431回移行で open-questions/README.md から独立ファイル化。）
-
-' + q8 + '
-')
+   '# 未解決問題（OQ-008）：茗荷谷・清水谷と人参川の源頭・分水界はどうつながるか\n\n'
+   '（2026-11-30・第431回移行で open-questions/README.md から独立ファイル化。）\n\n' + q8 + '\n')
 
 # OQ-009〜017: 大問い候補の起票
 new_oqs = [
@@ -212,24 +173,9 @@ new_oqs = [
 ]
 for oid, title, prob, next_step, tags in new_oqs:
     wr(f'docs/open-questions/{oid}-{title}.md',
-       f'# 未解決問題（{oid}）：{title}
-
-'
-       f'（2026-11-30・第431回移行時にknowledgeの回送課題から起票。粒度基準「史料間の矛盾・複数説」に該当。）
-
-'
-       f'## 問い・確認事項
-
-{prob}
-
-## 次の一手（資料×手段）
-
-{next_step}
-
-## 状態
-
-未着手（起票時点）
-')
+       f'# 未解決問題（{oid}）：{title}\n\n'
+       f'（2026-11-30・第431回移行時にknowledgeの回送課題から起票。粒度基準「史料間の矛盾・複数説」に該当。）\n\n'
+       f'## 問い・確認事項\n\n{prob}\n\n## 次の一手（資料×手段）\n\n{next_step}\n\n## 状態\n\n未着手（起票時点）\n')
 
 # ファイルのリネーム（リンク修正の前に実体を確定させる）
 for old, new in renames:
@@ -274,8 +220,7 @@ oq_new = ['# 未解決問題（索引）', '',
           '- **決着に必要な一次史料や測量資料**',
           '- **使用した史料の書名・年代・公開元・URL**', '',
           '新しい資料によって一つの問題が解けた場合も、文書を消すのではなく、どの史料によってどの仮説が棄却・支持されたかを残す。', '']
-wr('docs/open-questions/README.md', '
-'.join(oq_new))
+wr('docs/open-questions/README.md', '\n'.join(oq_new))
 
 # minor-backlog
 minor = ['# minor-backlog（単発確認の一覧）', '',
@@ -288,8 +233,7 @@ minor = ['# minor-backlog（単発確認の一覧）', '',
          '- M-005: 大塚天祖神社境内の享和元年（1801）絵図の撮影〔資料×手段: 現地撮影〕',
          '- M-006: 千川上水境界石（板橋区栄町）の銘文採録〔資料×手段: 現地採録〕',
          '- M-007: GOV-648構造図群のマイクロフィルム閲覧〔資料×手段: 都公文書館MF閲覧〕', '']
-wr('docs/open-questions/minor-backlog.md', '
-'.join(minor))
+wr('docs/open-questions/minor-backlog.md', '\n'.join(minor))
 
 # ---------------- リンク修正（全走査） ----------------
 # 本スクリプトが生成した新規ファイルは対象外（二重置換防止）。OQ-001〜006のリネーム済み旧文書は対象。
@@ -305,8 +249,8 @@ for path in glob.glob('**/*.md', recursive=True):
     orig = txt
     for old, new in renames:
         if old in txt:
-            txt = txt.replace(old, ' ' + new)
-    txt = txt.replace(' ', '')
+            txt = txt.replace(old, '\x00' + new)
+    txt = txt.replace('\x00', '')
     if txt != orig:
         wr(path, txt)
         changed.append(path)
@@ -340,9 +284,7 @@ rules = '''
 （利用者決定済み・追記日2026-11-30・第431回移行で追加）'''
 ag = rd('AGENTS.md')
 assert '更新履歴・README・未解決課題の運用ルール' not in ag
-wr('AGENTS.md', ag.rstrip('
-') + rules + '
-')
+wr('AGENTS.md', ag.rstrip('\n') + rules + '\n')
 
 # ---------------- 最終検証 ----------------
 assert md5('docs/sources/INDEX.md') == INDEX_MD5_BEFORE, 'INDEX.mdが変化している'
@@ -352,8 +294,7 @@ for old, new in renames:
     assert os.path.exists(f'docs/open-questions/{new}')
 hist_total = 0
 for f in glob.glob('docs/更新履歴/*/*.md') + glob.glob('docs/更新履歴/*.md'):
-    hist_total += sum(1 for l in rd(f).split('
-') if l.startswith('- '))
+    hist_total += sum(1 for l in rd(f).split('\n') if l.startswith('- '))
 print('RESULT', {
     'run_bullets': len(run_bullets),
     'stock_bullets': n_stock,

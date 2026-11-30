@@ -49,7 +49,8 @@ jobs:
       - name: self-delete helpers
         if: steps.need.outputs.skip != 'true' && steps.mig.outputs.failed != 'true'
         run: |
-          git rm -f migrate_431.py .github/workflows/restructure-431.yml
+          git rm -f migrate_431.py .github/workflows/restructure-431.yml migration-error.log
+          rm -f runner.py
           git commit -m "第431回: 移行ヘルパー自己削除"
           git push
       - name: upload error log
