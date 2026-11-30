@@ -1,0 +1,40 @@
+name: restructure-431
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: restructure-431
+  cancel-in-progress: true
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - id: need
+        run: |
+          if [ -d docs/更新履歴 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+      - name: tag pre-restructure
+        if: steps.need.outputs.skip != 'true'
+        run: |
+          git tag pre-restructure-2026-11-30 2>/dev/null || true
+          git push origin pre-restructure-2026-11-30 || true
+      - name: run migration
+        if: steps.need.outputs.skip != 'true'
+        run: python3 migrate_431.py
+      - name: commit and push
+        if: steps.need.outputs.skip != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "第431回: README分割・open-questions正本化・運用ルール移行（定期実行bot・利用者決定済み仕様の実施）"
+          git push
+      - name: self-delete helpers
+        if: steps.need.outputs.skip != 'true'
+        run: |
+          git rm -f migrate_431.py .github/workflows/restructure-431.yml
+          git commit -m "第431回: 移行ヘルパー自己削除"
+          git push
