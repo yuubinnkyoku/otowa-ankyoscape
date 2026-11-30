@@ -1,0 +1,23 @@
+name: insert-448
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  insert:
+    if: contains(github.event.head_commit.message, '第448回')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 scripts/insert_448.py
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "docs/sources/INDEX.md" "docs/更新履歴/2026-11/2026-11-30.md"
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "INDEX GOV-675新規行追加・計数2109→2110件・更新履歴に第448回bullet追記"
+          git push
