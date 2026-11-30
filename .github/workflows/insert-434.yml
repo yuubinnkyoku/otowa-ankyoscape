@@ -1,0 +1,18 @@
+name: insert-434
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  insert:
+    if: contains(github.event.head_commit.message, '第434回')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python scripts/insert_434.py
