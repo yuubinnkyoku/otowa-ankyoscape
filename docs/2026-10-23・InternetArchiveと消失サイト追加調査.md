@@ -61,7 +61,7 @@
 
 ## C. 前回調査から継続して重要な現存ブログ（位置づけの再確認）
 
-- [「水の行方を追って」弦巻川2014年記事群](https://wanjin.blog.fc2.com/?cat=8&page=0&pc=)：1681年の護国寺参道整備で弦巻川が西側へ分けられたとする**先行する二次復元説**。同時代の工事記録は未提示。「2005年本田創の取材／旧地図との依拠関係」は未確定。既存[研究課題](open-questions/音羽谷西側の弦巻川下流の成立年代.md)へ反映済み。
+- [「水の行方を追って」弦巻川2014年記事群](https://wanjin.blog.fc2.com/?cat=8&page=0&pc=)：1681年の護国寺参道整備で弦巻川が西側へ分けられたとする**先行する二次復元説**。同時代の工事記録は未提示。「2005年本田創の取材／旧地図との依拠関係」は未確定。既存[研究課題](open-questions/OQ-002-音羽谷西側の弦巻川下流の成立年代.md)へ反映済み。
 - [「水の行方を追って」人参川2022年1月の4回記事](https://wanjin.blog.fc2.com/?date=202201)：[437](https://wanjin.blog.fc2.com/blog-entry-437.html)、[438](https://wanjin.blog.fc2.com/blog-entry-438.html)、[439](https://wanjin.blog.fc2.com/blog-entry-439.html)、[440](https://wanjin.blog.fc2.com/blog-entry-440.html)。従来は首尾の2記事だけ文献欄にあり、中間の2記事が未採録だった。**清水谷の谷筋・茗荷谷の地名・古茗荷谷川と歴史的「人参川」は同定保留**。
 - [D.2.C.記事目次](https://www.d-2-c.jp/column_contents.html)には水窪川・弦巻川・谷端川関連の多数の記事名。目次段階の項目は個別本文・日時未確認を必ず表示。人参川の独立項目は本調査で確認できなかった。
 - [暗渠ハンター・総合目次](https://lotus62ankyo.blog.jp/archives/7711986.html)の谷端川支流、[同旧cocolog](https://lotus62.cocolog-nifty.com/blog/)からの移転は同一資料の重複を排除。2012年の記事と2014年の「南長崎支流」水源再検証は合わせて読む。
