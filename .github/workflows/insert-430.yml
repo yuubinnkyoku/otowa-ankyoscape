@@ -1,0 +1,31 @@
+name: insert-430
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.430-bullet.txt'
+      - '.430-insert.py'
+
+permissions:
+  contents: write
+
+jobs:
+  insert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Run insert script
+        run: python3 .430-insert.py
+      - name: Commit README and remove helpers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/sources/INDEX.md
+          git commit -m "第430回: READMEに実行記録bulletを挿入・INDEX PAP-174/175新規行追加・PAP-169/170行著者名格上げ・計数2091→2093件（定期実行bot・ヘルパー自己削除）"
+          git rm .430-bullet.txt .430-insert.py .github/workflows/insert-430.yml
+          git commit -m "第430回: ヘルパー自己削除"
+          git push
