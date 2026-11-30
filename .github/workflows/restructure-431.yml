@@ -22,10 +22,24 @@ jobs:
           git tag pre-restructure-2026-11-30 2>/dev/null || true
           git push origin pre-restructure-2026-11-30 || true
       - name: run migration
+        id: mig
         if: steps.need.outputs.skip != 'true'
-        run: python3 migrate_431.py
+        env:
+          PYTHONIOENCODING: utf-8
+          LC_ALL: C.UTF-8
+          LANG: C.UTF-8
+        run: |
+          cat > runner.py <<'PYEOF'
+          import sys, traceback
+          def _hook(t, v, e):
+              with open('migration-error.log', 'w', encoding='utf-8') as f:
+                  f.write(''.join(traceback.format_exception(t, v, e)))
+          sys.excepthook = _hook
+          exec(compile(open('migrate_431.py', encoding='utf-8').read(), 'migrate_431.py', 'exec'))
+          PYEOF
+          if python3 runner.py; then echo "failed=" >> "$GITHUB_OUTPUT"; else echo "failed=true" >> "$GITHUB_OUTPUT"; fi
       - name: commit and push
-        if: steps.need.outputs.skip != 'true'
+        if: steps.need.outputs.skip != 'true' && steps.mig.outputs.failed != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -33,8 +47,20 @@ jobs:
           git commit -m "第431回: README分割・open-questions正本化・運用ルール移行（定期実行bot・利用者決定済み仕様の実施）"
           git push
       - name: self-delete helpers
-        if: steps.need.outputs.skip != 'true'
+        if: steps.need.outputs.skip != 'true' && steps.mig.outputs.failed != 'true'
         run: |
           git rm -f migrate_431.py .github/workflows/restructure-431.yml
           git commit -m "第431回: 移行ヘルパー自己削除"
           git push
+      - name: upload error log
+        if: steps.need.outputs.skip != 'true' && steps.mig.outputs.failed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -- .
+          git clean -fd -e migration-error.log -e runner.py
+          if [ -f migration-error.log ]; then
+            git add migration-error.log
+            git commit -m "第431回: 移行スクリプトのエラーログ（bot・失敗時の自動記録）"
+            git push
+          fi
