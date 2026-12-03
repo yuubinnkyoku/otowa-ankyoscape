@@ -17,4 +17,4 @@ url: https://ndlsearch.ndl.go.jp/bib/000009799126
 
 ## 関連
 
-- [PAP-093](../papers/PAP-093.md)（引用する側）・[GOV-630](gov/GOV-630.md)（下練馬村絵図）・README §谷端川（源流
+- [PAP-093](../papers/PAP-093.md)（引用する側）・[GOV-630](gov/GOV-630.md)（下練馬村絵図）・README §谷端川（源流）

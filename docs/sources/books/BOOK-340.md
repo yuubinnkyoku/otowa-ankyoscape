@@ -17,4 +17,4 @@ url: https://ndlsearch.ndl.go.jp/search?keyword=%E7%94%B0%E6%9F%84%E7%94%A8%E6%B
 
 ## 関連
 
-- [PAP-093](../papers/PAP-093.md)（引用する側）・[PAP-125](../papers/PAP-125.md)（同系の教育実践記事）・README §谷端川（源流
+- [PAP-093](../papers/PAP-093.md)（引用する側）・[PAP-125](../papers/PAP-125.md)（同系の教育実践記事）・README §谷端川（源流）
