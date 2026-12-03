@@ -1,11 +1,12 @@
 ---
-id: 84
+id: BLOG-084
 title: Natrium.jp「谷端川と周辺の水路敷群（谷端川北緑道）」（2017年11月19日〜23日・12月9日撮影）
 category: blogs
 tags: [Natrium.jp, 谷端川, 谷端川北緑道, 谷端川児童遊園, 田楽橋, 子易神社, お多福弁天, 池袋氷川神社, 橋名由来, 支流]
 status: 直接確認
 verified_by: ai
-year: 2017series: Natrium.jp「谷端川と周辺の水路敷群」
+year: 2017
+series: Natrium.jp「谷端川と周辺の水路敷群」
 
 url: https://natrium.jp/canal_lot/yabata/yabata04/index.html
 ---

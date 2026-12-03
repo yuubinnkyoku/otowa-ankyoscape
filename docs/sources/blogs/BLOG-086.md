@@ -1,11 +1,12 @@
 ---
-id: 86
+id: BLOG-086
 title: Natrium.jp「谷端川と周辺の水路敷群（中丸川）」（2017年11月19日〜23日・2026年7月6日追記）
 category: blogs
 tags: [Natrium.jp, 谷端川, 中丸川, 出端川, 支流, 水路敷, 千川上水, 地籍図, いたばしの地名, 大谷口給水塔, 村界]
 status: 直接確認
 verified_by: ai
-year: 2017series: Natrium.jp「谷端川と周辺の水路敷群」
+year: 2017
+series: Natrium.jp「谷端川と周辺の水路敷群」
 
 url: https://natrium.jp/canal_lot/yabata/yabata06/index.html
 ---

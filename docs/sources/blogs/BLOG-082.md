@@ -1,11 +1,12 @@
 ---
-id: 82
+id: BLOG-082
 title: Natrium.jp「谷端川と周辺の水路敷群（椎名町〜上流端）その1」（2017年9月3日・11月5日撮影）
 category: blogs
 tags: [Natrium.jp, 谷端川, 支流, 水路敷, 目白, 長崎, 二又子育地蔵, 椎名町駅]
 status: 直接確認
 verified_by: ai
-year: 2017series: Natrium.jp「谷端川と周辺の水路敷群」
+year: 2017
+series: Natrium.jp「谷端川と周辺の水路敷群」
 
 url: https://natrium.jp/canal_lot/yabata/yabata02/index.html
 ---

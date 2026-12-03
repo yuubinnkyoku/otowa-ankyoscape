@@ -1,11 +1,12 @@
 ---
-id: 85
+id: BLOG-085
 title: Natrium.jp「谷端川と周辺の水路敷群（出端川）」（2017年11月19日〜12月9日・2025年2月21日撮影）
 category: blogs
 tags: [Natrium.jp, 谷端川, 出端川, 支流, 水路敷, 大山, 地籍図, 東武東上線, いたばしの地名]
 status: 直接確認
 verified_by: ai
-year: 2017series: Natrium.jp「谷端川と周辺の水路敷群」
+year: 2017
+series: Natrium.jp「谷端川と周辺の水路敷群」
 
 url: https://natrium.jp/canal_lot/yabata/yabata05/index.html
 ---

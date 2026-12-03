@@ -1,9 +1,9 @@
 ---
 id: BLOG-350
-title: 水徒然（onnbubatta）「猫ちゃに導かれて未舗装暗渠」（2013年4月9日）
+title: 水徒然（onnbubatta）「猫ちゃに導かれて未舗装暗渠」（2013年4月9日・直はCloudFront 403のためWaybackスナップショットで本文全文取得＝直接確認・第366回）— 板橋区熊野町の谷端川緑道への未舗装暗渠道合流（手前に大きめの石・「小便禁止」看板）の2013年定点観察＝BLOG-069（2022年）・BLOG-114（2026年）に加わる合流部データ（支流の比定は未解決）
 category: blogs
 tags: [谷端川, 谷端川緑道, 熊野町, 未舗装暗渠, 支流, 合流, 板橋区, 豊島区]
-status: 直接確認
+status: 直接確認（Wayback本文全文・第366回）
 verified_by: ai
 year: 2013
 url: https://yatolove.exblog.jp/18393410/

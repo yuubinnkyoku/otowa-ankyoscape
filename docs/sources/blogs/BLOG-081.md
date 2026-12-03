@@ -1,11 +1,12 @@
 ---
-id: 81
+id: BLOG-081
 title: Natrium.jp「谷端川と周辺の水路敷群（谷端川南緑道）その1」（2017年9月16日撮影）
 category: blogs
 tags: [Natrium.jp, 谷端川, 谷端川南緑道, 橋, 支流, 水路敷, 川越街道, 要町通り]
 status: 直接確認
 verified_by: ai
-year: 2017series: Natrium.jp「谷端川と周辺の水路敷群」
+year: 2017
+series: Natrium.jp「谷端川と周辺の水路敷群」
 
 url: https://natrium.jp/canal_lot/yabata/yabata01/index.html
 ---

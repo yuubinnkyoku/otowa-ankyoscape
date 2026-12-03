@@ -1,11 +1,12 @@
 ---
-id: 87
+id: BLOG-087
 title: Natrium.jp「谷端川と周辺の水路敷群（池袋近辺）」（2017年11月26日撮影）
 category: blogs
 tags: [Natrium.jp, 谷端川, 支流, 水路敷, 池袋六ツ又, 板橋駅, 上池袋, 庚申塔]
 status: 直接確認
 verified_by: ai
-year: 2017series: Natrium.jp「谷端川と周辺の水路敷群」
+year: 2017
+series: Natrium.jp「谷端川と周辺の水路敷群」
 
 url: https://natrium.jp/canal_lot/yabata/yabata07/index.html
 ---

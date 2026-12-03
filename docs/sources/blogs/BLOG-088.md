@@ -1,11 +1,12 @@
 ---
-id: 88
+id: BLOG-088
 title: Natrium.jp「谷端川と周辺の水路敷群（宮原橋〜板橋駅）」（2023年12月30日・2022年9月19日撮影）
 category: blogs
 tags: [Natrium.jp, 谷端川, 小石川, 橋名, 見返り橋, 空蝉橋, 姿見橋, 大塚天祖神社, 旧谷端川の橋の跡を探る, 旧王子電鉄]
 status: 直接確認
 verified_by: ai
-year: 2023series: Natrium.jp「谷端川と周辺の水路敷群」
+year: 2023
+series: Natrium.jp「谷端川と周辺の水路敷群」
 
 url: https://natrium.jp/canal_lot/yabata/yabata08/index.html
 ---

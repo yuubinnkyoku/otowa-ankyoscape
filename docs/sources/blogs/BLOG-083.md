@@ -1,11 +1,12 @@
 ---
-id: 83
+id: BLOG-083
 title: Natrium.jp「谷端川と周辺の水路敷群（椎名駅〜南長崎花咲公園）」（2025年2月23日再訪）
 category: blogs
 tags: [Natrium.jp, 谷端川, 支流, 水路敷, 椎名町, 東長崎, 地籍マップ, 南長崎花咲公園]
 status: 直接確認
 verified_by: ai
-year: 2025series: Natrium.jp「谷端川と周辺の水路敷群」
+year: 2025
+series: Natrium.jp「谷端川と周辺の水路敷群」
 
 url: https://natrium.jp/canal_lot/yabata/yabata03/index.html
 ---

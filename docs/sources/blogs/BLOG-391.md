@@ -1,9 +1,9 @@
 ---
 id: BLOG-391
-title: Natrium.jp「エンガ掘と周辺の水路敷群（小茂根の支流）」（engabori/komone・撮影2017/5/28・6/24）
+title: Natrium.jp「エンガ掘と周辺の水路敷群（小茂根の支流）」（engabori/komone・撮影2017/5-6月）（2026-11-28・第381回・curl本文全文取得＝直接確認・repo初出）— **小茂根地名＝昭和40年住居表示で小山町・茂呂町・根ノ上町の頭文字合成〔repo初出〕**・根ノ上遺跡（弥生環濠集落復元）・**イチョウ並木＝開渠跡（昭和38年空中写真で道路中央に開渠）〔読図〕**・小竹換気所・谷頭=小竹みどり公園説〔推定〕・要町通り=都道441号・放射36号線の延伸状況・「さぶろく四季の道」遊歩道〔repo初出〕
 category: blogs
 tags: [Natrium.jp, エンガ堀, 小茂根, 根ノ上遺跡, 小山町, 茂呂町, 住居表示, イチョウ並木, 開渠, 昭和38年空中写真, 小竹換気所, さぶろく四季の道, 2026-11-28, 第381回]
-status: 直接確認
+status: 直接確認（curl本文全文・第381回）
 verified_by: ai
 year: 2017
 url: https://natrium.jp/canal_lot/engabori/komone/index.html
