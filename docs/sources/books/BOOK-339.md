@@ -1,9 +1,9 @@
 ---
 id: BOOK-339
-title: 山之内光治編『絵図と地図――練馬村の変遷図集』（2008年6月刊・NDLBibID 000009799126・JPNO 21506029）— 寛政4年「下練馬村絵図」等の翻案図集。PAP-093参考文献・NDL書誌直接確認・本文未取得
+title: 山之内光治編『練馬村の変遷図集 : 絵図と地図』（2008年6月刊・出版者〔山之内光治〕・NDLBibID 000009799126・JPNO 21506029）（2026-11-28・第384回・PAP-093参考文献・NDL OpenSearch書誌直接確認・repo grep 0件＝repo初出）— PAP-093〔図1〕が翻案図に用いた寛政4年（1792）筆写「下練馬村絵図」等の練馬村の絵図・変遷地図の一次図集＝GOV-630（下練馬村絵図・溜井）・BLOG-366（下田柄の池）の比定問題の図版原本側（本文・図版は未取得）
 category: books
 tags: [山之内光治, 練馬村, 下練馬村絵図, 絵図, 変遷図集, 田柄川, 谷端川, 千川上水, 自費出版]
-status: 書誌確認（NDL書誌・本文未取得）
+status: 書誌確認（NDL OpenSearch・本文未取得）
 verified_by: ai
 year: 2008
 url: https://ndlsearch.ndl.go.jp/bib/000009799126
@@ -17,4 +17,4 @@ url: https://ndlsearch.ndl.go.jp/bib/000009799126
 
 ## 関連
 
-- [PAP-093](../papers/PAP-093.md)（引用する側）・[GOV-630](gov/GOV-630.md)（下練馬村絵図）・README §谷端川（源流）
+- [PAP-093](../papers/PAP-093.md)（引用する側）・[GOV-630](gov/GOV-630.md)（下練馬村絵図）・README §谷端川（源流
