@@ -44,7 +44,10 @@ def main():
     if existing:
         tagged = existing.split()[0]
         if tagged != head:
-            fail("tag exists pointing elsewhere: %s != %s" % (tagged, head))
+            # taggedがheadの祖先なら許容（並走コミット挟み込み対策。並走実行はREADMEを変更しないため復元基準として有効）
+            r = subprocess.run(["git", "merge-base", "--is-ancestor", tagged, head], cwd=ROOT, capture_output=True)
+            if r.returncode != 0:
+                fail("tag exists pointing elsewhere: %s != %s" % (tagged, head))
     else:
         git("tag", TAG, head)
         git("push", "origin", TAG)
@@ -254,7 +257,7 @@ def main():
               f"＋READMEを索引版へ書き換え（未解決問題はリンクのみ・旧4件はOQ-001/002/005/007へ反映済みで未反映記述なし）"
               f"＋タグ `pre-phase2-2026-12-07` を復元基準として作成＋AGENTS.mdへPhase 2ルール（第3項）を追記＋docs索引へストック正本リンク追加"
               f"＋[第597回ノート](../../2026-12-07（第597回）・README索引化Phase 2の記録.md)。"
-              f"開始HEAD={head[:8]}（第596回・push前list_commits再照合で並走なし）。INDEX.mdはmd5不変。新規sourceなし。**\n")
+              f"開始HEAD={head[:8]}（Phase 2ヘルパーpush=第597回・ワークフロー発火コミット・push前list_commits再照合で並走なし）。INDEX.mdはmd5不変。新規sourceなし。**\n")
     if "第597回" not in htext:
         history_path.write_text(bullet + htext, encoding="utf-8")
 
