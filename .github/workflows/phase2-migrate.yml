@@ -18,6 +18,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          sparse-checkout: |
+            *
+            !docs/2026-12-03（第504回）・都公文書館地誌掃引で府内備考巻51・52東京府写本・東京府志料19・21・江戸紀聞19など地誌9件（GAZ-224〜231）・新見文書写図（MAP-273）・高松家文書池袋村名主書付（GOV-704）・東京新聞2026年多雨記事（BLOG-410）の新規収録の記録.md
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
