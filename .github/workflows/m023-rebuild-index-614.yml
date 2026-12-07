@@ -34,4 +34,4 @@ jobs:
           git commit -q -m "M-023: 更新履歴prepend・minor-backlog第614回追記・build.pyでINDEX.md・地図一覧.mdを再生成（GAZ-002追記反映）＋単発ワークフロー自己削除 [skip ci]"
           git pull --rebase origin main
           git push origin main
-# retrigger: 第615回がノートファイル名短縮（286B→79B）・旧ファイル削除後に再発火（初回runはFile name too longでcheckout失敗）
+# retrigger 2: 第615回がノートファイル名短縮（286B→79B）・旧ファイル削除後に再発火。初回再発火コミットはメッセージにスキップ語が含まれ実行されなかった。
