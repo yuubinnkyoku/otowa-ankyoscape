@@ -1,0 +1,36 @@
+name: phase2-migrate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'migrate_phase2.py'
+      - '.github/workflows/phase2-migrate.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Run Phase 2 migration
+        run: python3 migrate_phase2.py
+      - name: Commit migration
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "第597回: README索引化Phase 2（ストックをdocs/現時点で重要なこと.mdへ移行・READMEを索引化・AGENTS.mdへPhase 2ルール追記・第597回ノート）"
+          git push
+      - name: Self-delete helpers
+        run: |
+          git rm migrate_phase2.py .github/workflows/phase2-migrate.yml
+          git commit -m "第597回: Phase 2移行ヘルパー自己削除"
+          git push
