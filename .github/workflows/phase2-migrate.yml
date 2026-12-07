@@ -1,0 +1,51 @@
+name: phase2-migrate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'migrate_phase2.py'
+      - '.github/workflows/phase2-migrate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Guard (skip if helper absent)
+        id: guard
+        run: |
+          if [ -f migrate_phase2.py ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "migrate_phase2.py not found; migration already done or helper absent."
+          fi
+      - name: Run Phase 2 migration
+        if: steps.guard.outputs.skip == 'false'
+        run: python3 migrate_phase2.py
+      - name: Commit migration
+        if: steps.guard.outputs.skip == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes to commit"; exit 0; fi
+          git commit -m "第597回: README索引化Phase 2（ストックをdocs/現時点で重要なこと.mdへ移行・READMEを索引化・AGENTS.mdへPhase 2ルール追記・第597回ノート）"
+          git push
+      - name: Self-delete helpers
+        if: steps.guard.outputs.skip == 'false'
+        run: |
+          git rm --ignore-unmatch migrate_phase2.py .github/workflows/phase2-migrate.yml runner.py
+          if git diff --cached --quiet; then echo "nothing to remove"; exit 0; fi
+          git commit -m "第597回: Phase 2移行ヘルパー自己削除（runner.py残骸も削除） [skip ci]"
+          git push
