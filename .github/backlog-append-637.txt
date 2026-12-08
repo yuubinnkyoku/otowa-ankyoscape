@@ -1,5 +1,0 @@
-- M-091: 【第637回追記】kobunshor8.pdf（公文書目録6.9MB）はr.jina.ai network failure×2・gyour8.pdf（行政文書目録3.1MB）はtimeout＝残り2種とも本文取得不可・回送継続（一覧頁1010111.htmlのr.jina.ai取得でPDF実URL3種を再確認済み）。
-- M-022: 【第637回追記】都公文書館/list（r.jina.ai）はtimeout＝回送継続。
-- M-090: 【第637回追記】本回は未再試行（NDL OpenSearch・CiNiiとも遮断でデジタルレーンなし）。残件: JACAR・都公文書館都公報昭和21年分・NDL館内マイクロ。
-- M-066〜071/073/077/078/080: 【第637回追記】本回未再試行（M-077 ro-daは12月下旬追加予定・未到来）。
-- 監視系: 【第637回追記】暗渠ハンター2026-11-28不変・Natrium遮断（前回値NEW=野川維持と推定）・NDL OpenSearch遮断（前回値117/31/27/10維持）・CiNii遮断・unified_search recency21日×4語陰性。都公報18685号（12-09）・gesui 20261214edasen（12-14）・GOV-582開札（12-16）・西武12-19水窪川イベントは未到来。
