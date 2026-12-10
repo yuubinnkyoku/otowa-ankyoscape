@@ -1,9 +1,0 @@
-- M-128: 【第673回起票】①jmapps千川上水378件の全掃引（先頭30件+千川シリーズ12レコードのみ確認・5件/頁で残り約340件）②区年表Excelの1979年以降分の再取得（32,793字打ち切りで1946-1978分のみ）③今昭「まち（町名別）」ka/sa/ta/na/ha/ma行6頁（北町・向山・関町北/南・高松・豊玉上/北・中村北・錦・早宮・氷川台・南田中等の関連町名を含む）④オープンデータ12点・jmapps主要レコード（植桜楓碑1952/53・九頭竜弁天1992・千川シリーズ等）の実画像判読⑤今昭青梅街道・関町南1丁目付近頁（sekimachiminami.html）の取得。
-- M-127: 【第673回】①の取得手段が整った（jmapps検索レシピ確立=GOV-865・植桜楓碑原位置写真3レコード・九頭竜弁天1992を所在確認）。実画像判読は未実施。②〜⑤は不変。
-- M-126: 【第673回】①桜樹植付願の原本は引き続き未特定。③歳事記6月column/1447・9月column/1438は当セッションもnerima-archives /column/遮断=回送。
-- M-125: 【第673回】変化なし（①BOOK-376本文 ②BOOK-377本文 ③BOOK-378本文・附図 ④GOV-857図判読 ⑤板橋区電子展示室77号）。
-- M-124: 【第673回】変化なし（①元区報紙面 ②現地確認 ③検地帳等の所在 ⑤お玉が池）。
-- M-123: 【第673回】変化なし（JS必須・GOV-848画像判読）。
-- M-122: 【第673回】残り3頁（古老21=column/2063・古老37=column/2079・旧地名15=column/1096）は当セッションもnerima-archives /column/遮断=回送。こもれび43/51号PDFも回送継続。
-- 監視系【第673回】: NDL OpenSearch any=千川上水223・title=117・水窪川27・弦巻川10不変（谷端川any=遮断・前回値52維持と推定）／Natrium root 2026.12.9不変・【NEW】仙01管外不変／暗渠ハンター2026-11-28・suidorekishi 2026-12-08不変／都公報18687号（12-11発行分）は遮断・未発行／gesui 12-14・GOV-582開札12-16・西武12-19=未到来。
-- 技術【第673回】: ①CKAN API（catalog.data.metro.tokyo.lg.jp/api/3/action/resource_search?limit=100&query=name:{URLエンコード語}）が有効（練馬区写真館12点を直接列挙）②jmapps検索レシピ=list.html?is_pub_mode=1&museum_sub_domain=nerima_archives&kwd_and_or=and&sort_field=f4&hlvl=1&bunrui=0&keywords={語}&page=N（5件/頁・det.html?data_id=NNNNN・個別頁のメタデータは薄い）③nerima-archivesは/opendata/・/wp-content/uploads/取得可・/column/は遮断（同セッション内で使い分け可）④konjaku-photo.com（今昔写語）は練馬区HP引用の二次ミラー（source化不要の判別に有用）⑤get_file_contentsのref指定にはフルSHAが必要（8桁省略形はresolve失敗）。
