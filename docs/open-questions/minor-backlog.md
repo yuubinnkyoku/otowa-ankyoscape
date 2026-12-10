@@ -695,3 +695,11 @@
 - M-122: 【第671回】残り3頁（古老21=column/2063・古老37=column/2079・旧地名15=column/1096）は回送継続（do-not-retry）。こもれび43/51号PDF（nerimachi.jp）も回送継続。
 - 監視系【第671回】: NDL OpenSearch any=千川上水223・谷端川52・水窪川27・弦巻川10・title=千川上水117（不変）／Natrium rootは本セッション遮断（前回値2026.12.9維持と推定）／暗渠ハンター2026-11-28不変／suidorekishi 2026-12-08不変／都公報18686号（12-10発行）初走査完了=告示2件のみ（東村山市道路指定・環8電線共同溝=北区赤羽北）で四河川関連なし・定刊PDF URL形式=files/koho/y2026/{号数}.pdfと確定／gesui 20261214edasen（12-14）・GOV-582開札（12-16）・西武12-19水窪川イベント＝未到来／unified_search recency21日×4語はノイズのみ陰性。
 - 技術【第671回】: ①get_file_contentsの本文抽出はr.result.content[1].resource.textの直接アクセスが最効率（JSON.stringify経由の旧方式は対照表638KB級でメモリ制限超過）②ADEAC（adeac.jp）は連続・並行取得で「Too many requests」＝1回2〜4件の単発取得 ③nerima-archivesも連続取得で遮断応答が出るが時間を空けると単発再取得は可能（column/1069・shakujii.htmlで確認） ④saita-seki.jimdofree.comは単発取得で全文取得可 ⑤都公報定刊PDFのURL形式=files/koho/y2026/{号数}.pdf。
+- M-127: 【第672回起票】①今昭各頁の写真資料番号（23-0455・23-0899・23-0901・23-0015・27-0161・24-0217・24-0621・24-0185等）の実画像判読（練馬区政資料データベース/jmappsの整理番号対応から取得）②「桜の碑」建立年の実物確認（GOV-861=昭和62年 vs BLOG-144=昭和63年3月の併記解消）③三兵橋・長命寺道標（南田中1-15）と道標移設の現地確認④中村分水・中新井分水の中新井川合流点（中村南1-13・学田公園野球場付近）の現地確認⑤江古田交差点昭和31年写真（23-0455）の碑判読でGOV-860の移設時期（昭和31年以降・大戦後）の特定をさらに進める。
+- M-126: 【第672回】①桜樹植付願の原本はNDL・nerima-archives・unified_search複数クエリで未特定=回送。③歳事記6月column/1447・9月column/1438はnerima-archives当セッション遮断=回送。
+- M-125: 【第672回】変化なし（①BOOK-376本文 ②BOOK-377本文 ③BOOK-378本文・附図 ④GOV-857図判読 ⑤板橋区電子展示室77号）。
+- M-124: 【第672回】変化なし（①元区報紙面 ②現地確認 ③検地帳等の所在 ⑤お玉が池）。
+- M-123: 【第672回】変化なし（JS必須・GOV-848画像判読）。
+- M-122: 【第672回】残り3頁（古老21=column/2063・古老37=column/2079・旧地名15=column/1096）はnerima-archives当セッション遮断=回送。こもれび43/51号PDFも回送継続。
+- 監視系【第672回】: NDL OpenSearch any=千川上水223・谷端川52・水窪川27・title=千川上水117不変（弦巻川any=は短応答・前回値10と推定）／Natrium root 2026.12.9不変／暗渠ハンター2026-11-28不変／suidorekishi 2026-12-08不変／都公報18687号頁は遮断（初走査は回送）／gesui 12-14・GOV-582開札12-16・西武12-19水窪川イベント=未到来／unified_search recency21日×4語はノイズのみ陰性。
+- 技術【第672回】: ①練馬区今昭頁のURL階層=rekishiwoshiru/nerimanokonjaku/{michikaidotori,kawahashikoen}（文化財頁のrekishibunkazai/bunkazaiとは別階層・unified_searchでのURL特定が有効）②今昭各頁のサイドバーで「みち・街道・通り」23頁・「川・橋・公園」10頁の全一覧が確認できる（未走査頁の発見に有効）③ToMuCo掃引APIのacc番号とworks頁の資料番号はずれることがある（works頁が正）。
