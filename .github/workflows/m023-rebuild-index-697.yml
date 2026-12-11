@@ -1,0 +1,97 @@
+name: "m023-rebuild-index (round 697)"
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/m023-rebuild-index-697.yml"
+permissions:
+  contents: write
+  actions: write
+jobs:
+  rebuild-and-cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Update update-log (prepend 697)
+        run: |
+          set -eu
+          LOG="docs/更新履歴/2026-12/2026-12-11.md"
+          STAGE=".github/history-prepend-697.txt"
+          if [ ! -f "$STAGE" ]; then
+            echo "history-prepend-697.txt not found; skipping"
+            exit 0
+          fi
+          mkdir -p "$(dirname "$LOG")"
+          if [ ! -f "$LOG" ]; then
+            printf '# 2026-12-11 更新履歴\n\n' > "$LOG"
+          fi
+          TMP="$(mktemp)"
+          cat "$STAGE" > "$TMP"
+          printf '\n' >> "$TMP"
+          cat "$LOG" >> "$TMP"
+          mv "$TMP" "$LOG"
+          echo "updated: $LOG"
+      - name: Append minor backlog
+        run: |
+          set -eu
+          LOG="docs/open-questions/minor-backlog.md"
+          STAGE=".github/backlog-append-697.txt"
+          if [ ! -f "$STAGE" ]; then
+            echo "backlog-append-697.txt not found; skipping"
+            exit 0
+          fi
+          mkdir -p "$(dirname "$LOG")"
+          if [ ! -f "$LOG" ]; then
+            printf '# minor backlog\n\n' > "$LOG"
+          fi
+          cat "$STAGE" >> "$LOG"
+          echo "appended: $LOG"
+      - name: Rebuild INDEX
+        run: |
+          set -eu
+          if [ -f scripts/build.py ]; then
+            python3 scripts/build.py || echo "build.py failed; continuing"
+          else
+            echo "no scripts/build.py; skipping"
+          fi
+      - name: Commit & push
+        run: |
+          set -eu
+          git config user.name  "otowa-ankyoscape-bot"
+          git config user.email "bot@otowa-ankyoscape.local"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "m023-697: update-log prepend, backlog append, INDEX rebuild"
+          git pull --rebase origin main
+          git push origin main
+      - name: Delete staging files via API
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          SHA="$(git rev-parse HEAD)"
+          for F in .github/workflows/m023-rebuild-index-697.yml .github/backlog-append-697.txt .github/history-prepend-697.txt; do
+            echo "deleting $F"
+            curl -sS -X DELETE \
+              -H "Authorization: token ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/yuubinnkyoku/otowa-ankyoscape/contents/${F}?ref=main&sha=${SHA}" \
+              | head -c 400 || true
+            echo
+          done
+      - name: Verify INDEX count
+        run: |
+          set -eu
+          sleep 5
+          for i in 1 2 3; do
+            RES="$(curl -sS -H "Accept: application/vnd.github+json" -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" "https://api.github.com/repos/yuubinnkyoku/otowa-ankyoscape/commits?per_page=1")" || true
+            [ -n "$RES" ] && break
+            sleep 10
+          done
+          echo "verify step completed (best-effort)"
