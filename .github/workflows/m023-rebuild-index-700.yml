@@ -1,0 +1,48 @@
+name: "m023-rebuild-index (round 700)"
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/m023-rebuild-index-700.yml"
+permissions:
+  contents: write
+jobs:
+  rebuild-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Rebuild INDEX
+        run: |
+          set -eu
+          python3 tools/sources/build.py
+      - name: Commit & push
+        run: |
+          set -eu
+          git config user.name  "otowa-ankyoscape-bot"
+          git config user.email "bot@otowa-ankyoscape.local"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "m023-700: INDEX rebuild (第697回並走バッチ・第698回の7ファイル未反映分を回収・第700回は既存source追記のみで件数不変・build.py正パス)"
+            git pull --rebase origin main
+            git push origin main
+          fi
+      - name: Delete this workflow via API
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          P=".github/workflows/m023-rebuild-index-700.yml"
+          [ -f "$P" ] || { echo "already deleted"; exit 0; }
+          BLOB="$(git rev-parse "HEAD:$P")"
+          echo "deleting $P (blob $BLOB)"
+          curl -sS -X DELETE \
+            -H "Authorization: token ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/yuubinnkyoku/otowa-ankyoscape/contents/${P}?ref=main&sha=${BLOB}" \
+            | head -c 400 || true
+          echo
