@@ -1,0 +1,45 @@
+name: "m023-rebuild-index (round 697b)"
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/m023-rebuild-index-697b.yml"
+permissions:
+  contents: write
+jobs:
+  rebuild-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Rebuild INDEX
+        run: |
+          set -eu
+          python3 tools/sources/build.py
+      - name: Commit & push
+        run: |
+          set -eu
+          git config user.name  "otowa-ankyoscape-bot"
+          git config user.email "bot@otowa-ankyoscape.local"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "m023-697b: INDEX rebuild (tools/sources/build.py; 697のworkflowが誤ったscripts/build.pyパスで再生成をスキップしていた修正)"
+          git pull --rebase origin main
+          git push origin main
+      - name: Delete this workflow via API
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          SHA="$(git rev-parse HEAD)"
+          curl -sS -X DELETE \
+            -H "Authorization: token ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/yuubinnkyoku/otowa-ankyoscape/contents/.github/workflows/m023-rebuild-index-697b.yml?ref=main&sha=${SHA}" \
+            | head -c 400 || true
+          echo
