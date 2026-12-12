@@ -1,0 +1,23 @@
+name: m023 rebuild index (736)
+on:
+  workflow_dispatch:
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Rebuild INDEX
+        run: python3 tools/sources/build.py
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/sources/INDEX.md docs/地図一覧.md
+          if git diff --cached --quiet; then echo 'no changes'; else git commit -m 'm023-736: INDEX rebuild (第736回)'; git push; fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
