@@ -34,4 +34,11 @@ url: https://ndlsearch.ndl.go.jp/books/R100000001-I14211105019381
 
 - ndlsearch SRU掃引（creator="内務省復興局"259件）で、同書の別書誌レコード（creator=**内務省復興局**・井口悦男・之潮・2005.3）を確認〔確認: ndlsearch SRU・2026-12-12〕。同一書誌のcreator変体レコードで、A系列（復興局測圖群を含む）の復刻・解説書としての性格は不変。この変体の存在により、NDLの復興局creator索引からも同書に到達できる〔観察〕。変体レコードのNDL書誌IDは本回の記録に残せておらず、要再確認〔確認〕。
 
-（第722回・2026-12-12・AI調査で新規採録・第723回追記）
+## 第724回追記（変体レコード群のbibid確定・2026-12-12）
+
+- ndlsearch OpenSearch title=帝都地形図（total=17）で同一書誌（井口悦男・之潮・2005.3）の変体レコード群を確認〔確認: ndlsearch OpenSearch・2026-12-12〕:
+  - R100000002系（NDL書誌ID直結・creator=井口悦男 1931-）: [000007696798](https://ndlsearch.ndl.go.jp/books/R100000002-I000007696798)・[000007696799](https://ndlsearch.ndl.go.jp/books/R100000002-I000007696799)・[000007696801](https://ndlsearch.ndl.go.jp/books/R100000002-I000007696801)・[000007696803](https://ndlsearch.ndl.go.jp/books/R100000002-I000007696803)・[000007696804](https://ndlsearch.ndl.go.jp/books/R100000002-I000007696804)・[000007696805](https://ndlsearch.ndl.go.jp/books/R100000002-I000007696805)・[000007696806](https://ndlsearch.ndl.go.jp/books/R100000002-I000007696806)の7件。
+  - R100000001系（creator表示なし）: [I0311986402](https://ndlsearch.ndl.go.jp/books/R100000001-I0311986402)〜[I0311986407](https://ndlsearch.ndl.go.jp/books/R100000001-I0311986407)の6件＋[I03111444825](https://ndlsearch.ndl.go.jp/books/R100000001-I03111444825)。
+- 第723回追記の「変体レコードのNDL書誌IDは本回の記録に残せておらず、要再確認」は上記で解消〔確認〕。ただし第723回にSRU掃引で見た**creator=内務省復興局の変体**がこの群のどのレコードに該当するかは、OpenSearch応答のcreator表示（井口悦男または空）だけでは特定できず〔確認〕。復興局creator索引から同書に到達できること自体は不変〔観察〕。
+
+（第722回・2026-12-12・AI調査で新規採録・第723回・第724回追記）
