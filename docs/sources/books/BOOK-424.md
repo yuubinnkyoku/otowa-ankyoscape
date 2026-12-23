@@ -31,6 +31,10 @@ url: https://search.showakan.go.jp/search/book/detail.php?material_cord=08000502
 
 1. 本文未見（昭和館地下書庫）。地質・河川関連の記述有無は未確認。
 
+## 2026-12-23追記（第980回）
+
+- **NDLデジタルコレクション所収の発見**〔確認: ndlsearch.ndl.go.jp/books/R100000039-I2493252/I2493251・2026-12-23〕: 上巻=**info:ndljp/pid/2493251**（デジタル化済み・**個人送信サービス限定**）。下巻（[BOOK-485](BOOK-485.md)）=pid/2493252。
+
 ## 関連
 
 - README §弦巻川・§谷端川・§水窪川
