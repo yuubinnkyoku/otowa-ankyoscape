@@ -68,3 +68,8 @@ url: http://tokyostair.web.fc2.com/topo/TokyoStairway05.html
 
 - [BLOG-766](BLOG-766.md)（はてなブログ「東京の階段 DB 2」の2026年記事・本DBのリンク先）
 - BLOG-713〜764（「東京階段」・別サイト）・BLOG-738（菊竹邸・スカイハウス）・BLOG-715/716/718/742（番地一致候補の対象頁）・BLOG-717/743（弦巻川暗渠から上る階段群・弦巻稲荷神社）
+
+## 追記〔第1005回〕topo/index.htmlの取得成功（M-457③解消）
+
+- 「他区のDB頁（topo/配下の他ファイル）の有無は未確認（M-457③回送）」→ **topo/index.htmlを取得（5,245字・U+FFFD 0件）し、23区のDB頁（TokyoStairway01〜22）+統合版の存在を確認**〔確認: 本文〕。第1004回までの遮断頁（M-455③→M-456③→M-457③）が開通〔確認〕。
+- 四河川関連する区頁として**東京の階段DB・新宿区頁（TokyoStairway04）=[BLOG-770](BLOG-770.md)・豊島区頁（TokyoStairway16）=[BLOG-767](BLOG-767.md)・板橋区頁（TokyoStairway19）=[BLOG-771](BLOG-771.md)・練馬区頁（TokyoStairway20）=[BLOG-769](BLOG-769.md)**を採録〔確認〕。他区頁（千代田01・中央02・港03等）の個別採録判断は回送M-458③〔注意〕。

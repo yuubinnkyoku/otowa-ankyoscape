@@ -3,7 +3,7 @@ id: BLOG-726
 title: gooブログ「東京の階段DB」No.0375 — 文京区大塚6-9・6-10の階段・直11段〔repo初出・スニペット観察〕
 category: blogs
 tags: [東京の階段DB, gooブログ, 階段, 大塚6丁目, 文京区, 谷斜面, 水窪川, 民間観察, 第1002回, repo初出]
-status: スニペット観察（本文頁は本セッションnetwork failureで不通・検索スニペットで所在・形状・数値を確認）
+status: 直接確認（goo本文頁は遮断継続・移転先はてなブログ本文をr.jina.aiで取得・U+FFFD 0件・第1005回格上げ）
 verified_by: ai
 year: 2007
 url: https://blog.goo.ne.jp/tokyostair/e/cf54c6ff991cd24c5e75fd2ed7348442
@@ -24,3 +24,8 @@ url: https://blog.goo.ne.jp/tokyostair/e/cf54c6ff991cd24c5e75fd2ed7348442
 
 - BLOG-716（東京階段・大塚6丁目14基）
 - BLOG-724〜731（同ブログの大塚系階段群）
+
+## 追記〔第1005回〕はてなブログ移転先本文取得（スニペット観察→本文確認へ格上げ）
+
+- 移転先はてなブログで本文取得（r.jina.ai・U+FFFD 0件）: https://tokyostair.hatenablog.jp/entry/2010/09/01/104511 〔確認: 本文〕。
+- 本文文言: 型=直・**11段**・Photo 2006.3.12（文京区大塚6-9・10）〔確認: 本文〕。「奥の方にあるNo.0376の階段に続く」「**踏み面が長く緩やかな階段。数年前に手摺が設置された**」〔確認: 本文〕。豊島が岡（大塚6丁目の台地）へ上る下段で、No.0376（上段）への連続〔観察〕。

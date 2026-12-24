@@ -3,7 +3,7 @@ id: BLOG-724
 title: gooブログ「東京の階段DB」No.0345（blog.goo.ne.jp/tokyostair）— 豊島区北大塚1-20・1-31の階段・直15段・撮影2020.10.31・JR大塚駅北〔repo初出・スニペット観察〕
 category: blogs
 tags: [東京の階段DB, gooブログ, 階段, 北大塚, 豊島区, 大塚駅, 水窪川, 谷斜面, 民間観察, 第1002回, repo初出]
-status: スニペット観察（本文頁は本セッションnetwork failureで不通・検索スニペットで所在・形状・数値を確認）
+status: 直接確認（goo本文頁は遮断継続・移転先はてなブログ本文をr.jina.aiで取得・U+FFFD 0件・第1005回格上げ）
 verified_by: ai
 year: 2020
 url: https://blog.goo.ne.jp/tokyostair/e/c505efcef96632138e20ff24b6d952f6
@@ -25,3 +25,8 @@ url: https://blog.goo.ne.jp/tokyostair/e/c505efcef96632138e20ff24b6d952f6
 
 - BLOG-725〜731（同ブログの大塚系階段群）
 - BLOG-715・BLOG-716（東京階段・大塚5/6丁目頁）
+
+## 追記〔第1005回〕はてなブログ移転先本文取得（スニペット観察→本文確認へ格上げ）
+
+- gooブログ本文頁は遮断継続だが、移転先はてなブログ「東京の階段 DB 2」で旧記事本文を取得（r.jina.ai・U+FFFD 0件）: https://tokyostair.hatenablog.jp/entry/2009/11/09/184646 〔確認: 本文〕。
+- 本文文言: 型=直・**15段（下から8・5・2段）**・Photo 2020.10.31・所在地=豊島区北大塚1-20・31（JR大塚駅北方）〔確認: 本文〕。[BLOG-767](BLOG-767.md)豊島区DB0345行（同一No.・同一番地・段数一致）とも本文で数値一致〔確認〕。
