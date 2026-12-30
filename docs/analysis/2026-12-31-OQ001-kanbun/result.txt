@@ -1,0 +1,3 @@
+similarity diagnostic 35.719696 139.726364
+axis scale diagnostic 35.721009 139.725172
+separation 181.4 m (neither is a validated coordinate)
