@@ -1,0 +1,7 @@
+mean difference px [  5.875 -19.375]
+translation rms/max m (3.575, 5.259)
+affine rms/max m (2.926, 4.317)
+affine leave-one-out rms/max m (4.478, 6.191)
+B naive xy [540.15625 314.625  ] inverse registered xy [533.5886678  333.75666631]
+approximate pond center [692, 259] modern latlon (35.7154382683353, np.float64(139.73713515788438))
+approximate pond center [691, 303] modern latlon (35.715058052425185, np.float64(139.73712056159286))
