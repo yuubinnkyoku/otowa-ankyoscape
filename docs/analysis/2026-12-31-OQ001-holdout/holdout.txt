@@ -1,0 +1,4 @@
+similarity map estimate 35.724239 139.713525 temple-POI residual metres 34.4
+axis map estimate 35.724617 139.713182 temple-POI residual metres 83.2
+similarity 9 pixel picks +/-15 in each old axis; residual range metres 26.9 42.7
+axis 9 pixel picks +/-15 in each old axis; residual range metres 73.5 93.0
