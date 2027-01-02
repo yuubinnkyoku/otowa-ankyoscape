@@ -19,3 +19,8 @@ url: https://www.archives.go.jp/exhibition/digital/daimyou/contents/53.html
 ## Dot第54回：狩野文庫本との区別
 
 別所蔵の刊本の巻六本文および1837自序・1839序を直接確認したため、伝本別SSOT [BOOK-699](BOOK-699.md) に記録。目次上の第四巻は同デジタル本で欠ける。国立公文書館の全7冊本は所在のみであり本文の実見を引き続き要する。
+
+
+## Dot第55回：公開目録経路の確認
+
+国立公文書館DAの詳細検索ページ https://www.digital.archives.go.jp/search をクラウドブラウザで開いたところ HTTP 403（CloudFront Request blocked）。請求番号199-0302の個別目録・本文デジタル画像の有無は確認できず、掲載なしとは判断しない。別所蔵のNDL・岩瀬文庫原本等を次の独立手段とする。
