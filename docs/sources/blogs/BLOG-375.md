@@ -13,7 +13,9 @@ url: http://hotyuweb.s1006.xrea.com/sekiguchi/edogawapark.html
 
 ## 書誌・確認範囲
 
-- 歴史探訪と温泉（hotyuweb）の旧サイト（xrea・Shift_JIS）の江戸川公園ページ（[URL](http://hotyuweb.s1006.xrea.com/sekiguchi/edogawapark.html)・Netscape 4.7生成・投稿年不明〔2004年頃のサイト構成と推定・断定しない〕）。2026-11-28第379回にcurlで本文全文取得〔直接確認〕。[BLOG-356](BLOG-356.md)（同サイトFC2版の神田上水遺構〔本郷〕記事）とは別ページ。repo grep（由来碑・旧蹟碑記・江戸の今昔・関口の大瀧）で既収録なし＝新規。
+- 歴史探訪と温泉（hotyuweb）の旧サイト（xrea・Shift_JIS）の江戸川公園ページ（[URL](http://hotyuweb.s1006.xrea.com/sekiguchi/edogawapark.html)・Netscape 4.7生成・投稿年不明〔2004年頃のサイト構成と推定・断定しない〕）。2026-11-28第379回にcurlで本文全文取得〔直接確認〕。[BLOG-356](BLOG-356.md)（同サイトFC2版の神田上水遺構〔本郷〕記事）とは別ページ。
+- **〔第1207回追記〕FC2版の存在（別URL・同一内容の再掲）**: 同一著者によるFC2版（[hotyuweb.blog.fc2.com/blog-entry-294.html](https://hotyuweb.blog.fc2.com/blog-entry-294.html)・2027-01-02に本文全文取得15,065字）に江戸川公園／大洗堰の内容が再掲（大井玄洞胸像説明板・神田上水説明板・芭蕉樹名板・『江戸の今昔』「関口の大瀧」・「大正14年9月の大きな碑」の言及・明治39年頃江戸川橋下流「中之橋」付近の絵の紹介を含む）。FC2版独自の表記差（「下流の大滝橋あたりに大洗堰を築き」「石組みの池…大洗堰の石柱を使用」等）はxrea版との対校用。〔確認: FC2版本文・2027-01-02〕
+repo grep（由来碑・旧蹟碑記・江戸の今昔・関口の大瀧）で既収録なし＝新規。
 
 ## 内容メモ（本文全文確認）
 
